@@ -1,236 +1,226 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Happy Birthday Vaibhavi 💗🥰</title>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
-    body {
-      background: #fdf6f0;
-      color: #4a2c2a;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow-x: hidden;
-      transition: background 0.9s ease, color 0.9s ease;
-    }
-    body.dark-theme { background: #140c18; color: #f8e8ee; }
-    body.maroon-theme { background: #591c2b; color: #fff0f3; }
-
-    .container {
-      width: 100%;
-      max-width: 420px;
-      min-height: 100vh;
-      padding: 24px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      position: relative;
-    }
-
-    .screen { display: none; width: 100%; animation: fadeUp 0.6s ease forwards; }
-    .screen.active { display: block; }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    h1, .script { font-family: 'Dancing Script', cursive; }
-    h1 { font-size: 2.6rem; margin-bottom: 8px; color: #9e2a47; line-height: 1.2; }
-    body.dark-theme h1, body.maroon-theme h1 { color: #ffb3c6; }
-    p { font-size: 0.92rem; line-height: 1.6; margin-bottom: 18px; opacity: 0.9; }
-
-    .btn {
-      background: linear-gradient(135deg, #e05779, #ff7eb3);
-      color: white;
-      border: none;
-      padding: 13px 28px;
-      border-radius: 30px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(224, 87, 121, 0.35);
-      transition: transform 0.2s;
-      margin-top: 10px;
-    }
-    .btn:active { transform: scale(0.95); }
-
-    /* Music Pill */
-    .music-pill {
-      position: fixed; top: 14px; right: 14px; z-index: 999;
-      background: rgba(255,255,255,0.92); color: #4a2c2a;
-      border: 1px solid #f0d4ce; padding: 7px 14px; border-radius: 20px;
-      font-size: 0.78rem; font-weight: 600; cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
-
-    /* Step 1: Passcode */
-    .card-box {
-      background: #fff; padding: 30px 20px; border-radius: 22px;
-      box-shadow: 0 12px 35px rgba(74, 44, 42, 0.08); border: 1px solid #f5dfd8;
-    }
-    .single-pass {
-      width: 220px; height: 52px; text-align: center; font-size: 1.3rem; font-weight: 600;
-      border: 2px solid #e6c5be; border-radius: 14px; background: #fffaf8; color: #4a2c2a;
-      margin: 20px 0 10px; letter-spacing: 2px;
-    }
-    .single-pass:focus { outline: none; border-color: #e05779; }
-
-    /* Step 2: Envelope */
-    .envelope-wrap {
-      background: #fff; padding: 32px 22px; border-radius: 24px;
-      box-shadow: 0 14px 35px rgba(0,0,0,0.08); position: relative;
-    }
-    .envelope-emoji { font-size: 4.5rem; display: block; margin-bottom: 10px; animation: float 2.5s infinite ease-in-out; }
-    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-
-    /* Step 4: Swipe Cake */
-    .cake-area {
-      position: relative; width: 240px; height: 220px; margin: 15px auto;
-      display: flex; justify-content: center; align-items: center; touch-action: none; cursor: pointer;
-    }
-    .cake-half {
-      font-size: 6.5rem; transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-      user-select: none; position: relative;
-    }
-    .cake-cut-line {
-      position: absolute; top: 15%; bottom: 15%; width: 3px;
-      border-left: 3px dashed #e05779; left: 50%; transform: translateX(-50%);
-    }
-    .cake-area.sliced .cake-cut-line { display: none; }
-    .cake-area.sliced .cake-half { transform: scale(1.1) rotate(-4deg); }
-    .slice-badge {
-      position: absolute; bottom: 10px; right: 15px; font-size: 3.2rem;
-      opacity: 0; transform: translate(0,0); transition: 0.6s ease;
-    }
-    .cake-area.sliced .slice-badge { opacity: 1; transform: translate(22px, 12px) rotate(12deg); }
-
-    /* Step 6: Memory Balloons */
-    .balloon-row { display: flex; justify-content: center; gap: 12px; margin: 22px 0; flex-wrap: wrap; }
-    .balloon {
-      width: 64px; height: 80px; background: radial-gradient(circle at 30% 30%, #ff758c, #9e2a47);
-      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
-      display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
-      cursor: pointer; position: relative; box-shadow: 0 8px 16px rgba(0,0,0,0.2); transition: 0.3s;
-    }
-    .balloon::after {
-      content: ""; position: absolute; bottom: -16px; width: 2px; height: 16px; background: rgba(255,255,255,0.5);
-    }
-    .balloon.popped { opacity: 0.2; transform: scale(0.75); pointer-events: none; }
-    .balloon-note-box {
-      background: rgba(255,255,255,0.95); color: #4a2c2a; padding: 16px; border-radius: 14px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.25); margin-top: 12px; display: none;
-    }
-
-    /* Step 7: Tap-to-Change Polaroid Gallery */
-    .polaroid-stack {
-      position: relative; width: 280px; margin: 10px auto 18px; cursor: pointer; user-select: none;
-    }
-    .polaroid-card {
-      background: #fff; padding: 12px 12px 22px; border-radius: 10px;
-      box-shadow: 0 12px 28px rgba(74, 44, 42, 0.16); border: 1px solid #f0dfd9;
-      transition: transform 0.25s ease, opacity 0.25s ease;
-    }
-    .polaroid-card:active { transform: scale(0.96) rotate(-2deg); }
-    .polaroid-card img {
-      width: 100%; height: 250px; object-fit: cover; border-radius: 6px; display: block;
-    }
-    .polaroid-caption {
-      font-family: 'Dancing Script', cursive; font-size: 1.45rem; color: #4a2c2a;
-      margin-top: 12px; line-height: 1.2;
-    }
-    .photo-counter {
-      font-size: 0.78rem; color: #9e2a47; font-weight: 600; margin-top: 6px;
-    }
-
-    /* Step 8: Our Story */
-    .story-card {
-      background: #fff; padding: 16px; border-radius: 14px; margin-bottom: 12px;
-      text-align: left; border-left: 4px solid #e05779; box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    }
-    .story-card h3 { font-size: 1rem; color: #9e2a47; margin-bottom: 4px; }
-    .story-card p { margin: 0; font-size: 0.85rem; }
-
-    /* Step 9: Constellation & Gifts */
-    .star-box {
-      background: #1c1124; border-radius: 18px; padding: 20px; margin: 15px 0;
-      position: relative; height: 180px; border: 1px solid #3a234a;
-    }
-    .star-dot {
-      position: absolute; width: 18px; height: 18px; background: #ffe066; border-radius: 50%;
-      box-shadow: 0 0 14px #ffe066; cursor: pointer; transform: translate(-50%, -50%);
-      animation: pulse 1.8s infinite;
-    }
-    @keyframes pulse { 0%,100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.3); } }
-    .gift-grid { display: flex; justify-content: center; gap: 14px; margin: 15px 0; }
-    .gift-box {
-      width: 66px; height: 66px; background: #80243b; border-radius: 14px;
-      display: flex; align-items: center; justify-content: center; font-size: 2rem;
-      cursor: pointer; border: 2px solid #ffb3c6; transition: 0.2s;
-    }
-    .gift-box.opened { background: #fff; transform: scale(0.95); }
-
-    /* Step 10: Letter */
-    .letter-sheet {
-      background: #fffdf9; color: #3b2322; padding: 24px 20px; border-radius: 14px;
-      text-align: left; box-shadow: 0 10px 28px rgba(0,0,0,0.08);
-      background-image: repeating-linear-gradient(transparent, transparent 27px, #f2e4df 28px);
-      line-height: 28px; margin-bottom: 16px;
-    }
-    .letter-sheet p { font-family: 'Dancing Script', cursive; font-size: 1.32rem; line-height: 28px; margin-bottom: 12px; }
-
-    /* Step 11: Falling Hearts Game */
-    .game-board {
-      width: 100%; height: 270px; background: #3d121e; border-radius: 18px;
-      position: relative; overflow: hidden; border: 2px solid #ff8fa3; margin: 12px 0;
-    }
-    .falling-heart {
-      position: absolute; font-size: 1.8rem; cursor: pointer; user-select: none;
-      animation: fallDown linear forwards;
-    }
-    @keyframes fallDown {
-      from { top: -35px; }
-      to { top: 280px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5a1e35">
+<title>Happy Birthday Vaibhavi 💗🥰</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap');
+:root{--wine:#5b2038;--wine2:#7c304b;--pink:#e98aa7;--rose:#f5c5d1;--cream:#fff8ef;--ink:#482b34;--gold:#e8c58b}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:Nunito,sans-serif;color:var(--ink);background:#401729}
+button,input{font:inherit}button{cursor:pointer;border:0}
+#app{height:100dvh;width:100%;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 15%,#8b3b55,#48182e 65%,#2c1020)}
+.screen{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:22px 18px calc(22px + env(safe-area-inset-bottom));overflow:hidden;animation:appear .45s ease}
+.screen.active{display:flex}
+@keyframes appear{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+.panel{width:min(100%,480px);max-height:100%;overflow:hidden;border-radius:26px;background:var(--cream);padding:clamp(20px,5vw,34px);text-align:center;box-shadow:0 18px 55px #1b071d66;position:relative}
+.panel.dark{background:linear-gradient(145deg,#7b304a,#4b1a31);color:#fff3e9;border:1px solid #f5c5d133}
+.kicker{font-family:'Great Vibes',cursive;font-size:clamp(25px,7vw,34px);color:#bd6580;margin:0 0 5px}
+h1,h2{font-family:'DM Serif Display',serif;font-weight:400;margin:8px 0 12px;line-height:1.08}
+h1{font-size:clamp(38px,10vw,58px)}h2{font-size:clamp(30px,8vw,42px)}
+p{line-height:1.55;margin:8px 0}.muted{opacity:.75;font-size:14px}
+.script{font-family:'Great Vibes',cursive}
+.btn{background:linear-gradient(135deg,#e889a6,#c95379);color:white;padding:13px 23px;border-radius:999px;font-weight:800;box-shadow:0 6px 16px #b84e7550;margin:8px 4px;min-width:125px}
+.btn.gold{background:linear-gradient(135deg,#f2d9a8,#d8aa70);color:#573047}
+.btn.outline{background:transparent;border:1px solid currentColor;color:inherit;box-shadow:none}
+.btn:active{transform:scale(.97)}
+.back{position:absolute;top:calc(12px + env(safe-area-inset-top));left:14px;background:#fff9;color:#69344a;border-radius:50px;padding:9px 14px;font-size:13px;z-index:4}
+.dots{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#ffe6ed99;font-size:11px;letter-spacing:4px}
+.stars-bg{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 20%,#fff 50%,transparent),radial-gradient(1px 1px at 70% 35%,#ffe3a9 50%,transparent),radial-gradient(2px 2px at 80% 75%,#fff 50%,transparent),radial-gradient(1px 1px at 35% 82%,#ffe3a9 50%,transparent);background-size:130px 150px;opacity:.7}
+.envelope{width:min(78vw,270px);height:175px;margin:28px auto 20px;position:relative;background:#f1d8c8;border-radius:12px;box-shadow:0 12px 25px #5b203833;display:grid;place-items:center;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#e3c0ae 50%) left/50% 100% no-repeat,linear-gradient(215deg,transparent 49%,#e9cbbb 50%) right/50% 100% no-repeat}
+.envelope:after{content:"";position:absolute;top:0;left:0;right:0;margin:auto;border-left:135px solid transparent;border-right:135px solid transparent;border-top:100px solid #e8c9b8}
+.seal{z-index:1;font-size:42px;filter:drop-shadow(0 3px 3px #a66)}
+.password{display:flex;gap:8px;justify-content:center;margin:22px 0}
+.password input{width:100%;max-width:240px;border:1px solid #d9b8b4;background:#fff;border-radius:12px;padding:14px;text-align:center;letter-spacing:4px;color:var(--wine);outline:none}
+.error{color:#b32d55;min-height:20px;font-size:13px}
+.birthday-art{font-size:clamp(55px,16vw,90px);margin:10px}
+.cake{font-size:clamp(105px,32vw,155px);display:inline-block;cursor:pointer;filter:drop-shadow(0 10px 8px #9b476044);transition:.3s}
+.cake.cut{transform:rotate(-8deg) scale(.92);filter:grayscale(.2)}
+.confetti{font-size:25px;letter-spacing:7px;min-height:35px}
+.balloon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px auto;max-width:330px}
+.balloon{border-radius:50% 50% 48% 48%;height:95px;max-width:82px;width:100%;margin:auto;color:white;font-size:28px;box-shadow:inset -8px -8px 12px #0002,0 6px 12px #0002;position:relative}
+.balloon:after{content:"";position:absolute;bottom:-20px;left:50%;height:24px;border-left:1px solid #d6a7ad}
+.balloon:nth-child(3n+1){background:#d96d91}.balloon:nth-child(3n+2){background:#a96c9c}.balloon:nth-child(3n){background:#d8a65f}
+.photo-placeholder{height:180px;border-radius:14px;background:linear-gradient(135deg,#f4d4db,#fff0d9);display:grid;place-items:center;color:#9b536d;font-size:14px;overflow:hidden}
+.photo-placeholder img{width:100%;height:100%;object-fit:cover}
+#memoryModal{position:absolute;inset:0;background:#1e0c19d9;display:none;align-items:center;justify-content:center;padding:22px;z-index:10}
+#memoryModal.show{display:flex}.modal-card{background:var(--cream);color:var(--ink);padding:18px;border-radius:20px;width:min(100%,390px);text-align:center;position:relative}
+.close{position:absolute;right:10px;top:8px;border-radius:50%;background:#f2dce2;padding:7px 11px}
+.star-map{height:230px;position:relative;margin:12px 0}
+.star-point{position:absolute;border-radius:50%;width:17px;height:17px;background:#ffe9b5;box-shadow:0 0 18px 6px #f7d99b88;border:0}
+.star-point:nth-child(1){left:15%;top:28%}.star-point:nth-child(2){left:48%;top:12%}.star-point:nth-child(3){right:15%;top:35%}.star-point:nth-child(4){left:34%;bottom:18%}.star-point:nth-child(5){right:27%;bottom:10%}
+.music-disc{width:150px;height:150px;border-radius:50%;margin:20px auto;background:repeating-radial-gradient(circle,#3c172c 0 8px,#7e3853 9px 12px);display:grid;place-items:center;box-shadow:0 0 35px #f2c9a555}
+.music-disc span{width:36px;height:36px;border-radius:50%;background:#f4d6a5}
+.game-board{height:min(42vh,290px);border:1px solid #f4c2d055;border-radius:18px;position:relative;overflow:hidden;background:#ffffff0b;margin:12px 0}
+.heart{position:absolute;font-size:28px;background:none;padding:4px;animation:bob 1.4s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-9px) rotate(8deg)}}
+.letter{font-family:'DM Serif Display',serif;text-align:left;line-height:1.42;font-size:13px;padding:4px 2px;overflow:hidden}
+#toast{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#fff0df;color:#66334a;border-radius:30px;padding:9px 16px;font-size:13px;display:none;z-index:20}
+@media(max-height:650px){.panel{padding:17px}.cake{font-size:95px}.balloon{height:72px}.star-map{height:175px}.game-board{height:190px}.envelope{height:130px;margin:15px auto}}
+</style>
 </head>
 <body>
+<div id="app">
+<div id="toast"></div>
+<section class="screen active" id="s0">
+ <div class="panel">
+  <p class="kicker">A little something, just for you</p><h1>There's something<br><i style="color:#c65c80">for Vaibhavi</i></h1>
+  <p class="muted">A tiny birthday surprise made with love</p>
+  <div class="envelope"><span class="seal">💌</span></div>
+  <button class="btn" onclick="go(1)">Open your surprise ✨</button>
+ </div><div class="dots">♥ · ✦ · ♥</div>
+</section>
 
-  <audio id="bgMusic" loop preload="auto">
-    <source src="song.mp3" type="audio/mpeg">
-  </audio>
-  <button class="music-pill" onclick="toggleMusic()" id="musicBtn">🎵 Music: OFF</button>
+<section class="screen" id="s1">
+ <div class="panel">
+  <p class="kicker">Shhh... it's a secret</p><h2>Enter our secret code</h2>
+  <p class="muted">Only the birthday girl knows it 💗</p>
+  <div class="password"><input id="pass" type="password" placeholder="Enter password" autocomplete="off"></div>
+  <div class="error" id="passError"></div>
+  <button class="btn" onclick="checkPass()">Unlock memories 🔑</button>
+  <p class="muted">Hint: a little secret between us</p>
+ </div>
+</section>
 
-  <div class="container">
+<section class="screen" id="s2">
+ <div class="panel">
+  <p class="kicker">Today is all about you</p><div class="birthday-art">🧸🎈🌷</div>
+  <h1>Happy Birthday,<br><span style="color:#c65c80">Vaibhavi!</span></h1>
+  <p>May your day be filled with smiles, love and countless little moments worth remembering.</p>
+  <button class="btn" onclick="go(3)">There's more 💗</button>
+ </div><div class="dots">✦ · ♥ · ✦</div>
+</section>
 
-    <!-- STEP 1: Secret Passcode -->
-    <div class="screen active" id="step1">
-      <div class="card-box">
-        <div style="font-size: 2.4rem; margin-bottom: 6px;">🔒</div>
-        <h1>Happy Birthday</h1>
-        <p style="margin-bottom: 4px;">to my favourite person ❤️</p>
-        <small style="letter-spacing: 1px; opacity: 0.7;">ENTER OUR SECRET CODE TO OPEN</small>
-        <div>
-          <input type="text" id="singlePassInput" class="single-pass" placeholder="Type code..." oninput="ensureMusicPlaying()">
-        </div>
-        <p id="passError" style="color: #d9534f; font-size: 0.82rem; display: none;">Chukicha code! 'pappi' type kar 😉</p>
-        <button class="btn" onclick="verifyPass()">Unlock Surprise ✨</button>
-      </div>
-    </div>
+<section class="screen" id="s3">
+ <div class="panel">
+  <p class="kicker">Cake time</p><h2>Make the first cut ✨</h2>
+  <p class="muted">Tap the cake to cut it from top to bottom</p>
+  <div class="cake" id="cake" onclick="cutCake()">🎂</div>
+  <div class="confetti" id="cakeConfetti"></div>
+  <p id="cakeText" class="muted">Make a wish before you cut your cake!</p>
+  <button class="btn" id="cakeNext" style="display:none" onclick="go(4)">Continue ✨</button>
+ </div>
+</section>
 
-    <!-- STEP 2: Envelope Reveal -->
-    <div class="screen" id="step2">
-      <div class="envelope-wrap">
-        <span class="envelope-emoji">💌</span>
-        <small style="text-transform: uppercase; letter-spacing: 1.5px; color: #9e2a47;">A little something</small>
-        <h1>There's something for you</h1>
-        <p>A tiny birthday surprise, made just for <strong>Vaibhavi</strong> 🧸✨</p>
-        <button class="btn" onclick="goStep(3, 'dark-theme')">Open your surprise 💖</button>
-      </div>
-    </div>
+<section class="screen" id="s4">
+ <div class="panel">
+  <p class="kicker">Close your eyes...</p><div class="birthday-art">🧸🎂✨</div>
+  <h2>Your wish is on its way</h2><p>Make a little wish for the year ahead. May something wonderful find you.</p>
+  <button class="btn" onclick="go(5)">I made my wish ✨</button>
+ </div>
+</section>
 
+<section class="screen" id="s5">
+ <div class="panel dark">
+  <p class="kicker" style="color:#f1b5c8">Memory Balloons</p><h2>Pop a balloon 🎈</h2>
+  <p class="muted">Tap each balloon to reveal a hidden memory</p>
+  <div class="balloon-grid">
+   <button class="balloon" onclick="showMemory(0)">♥</button><button class="balloon" onclick="showMemory(1)">✿</button><button class="balloon" onclick="showMemory(2)">★</button>
+   <button class="balloon" onclick="showMemory(3)">♡</button><button class="balloon" onclick="showMemory(4)">✦</button><button class="balloon" onclick="showMemory(5)">♥</button>
+  </div>
+  <button class="btn gold" onclick="go(6)">Next surprise →</button>
+ </div>
+</section>
+
+<section class="screen" id="s6">
+ <div class="panel dark">
+  <p class="kicker" style="color:#f1b5c8">Our Constellation</p><h2>Unlock the stars ⭐</h2>
+  <p class="muted">Tap every glowing star to reveal a little note</p>
+  <div class="star-map">
+   <button class="star-point" onclick="showStar(0)"></button><button class="star-point" onclick="showStar(1)"></button><button class="star-point" onclick="showStar(2)"></button><button class="star-point" onclick="showStar(3)"></button><button class="star-point" onclick="showStar(4)"></button>
+  </div>
+  <p id="starCount">0 / 5 stars discovered</p>
+  <button class="btn gold" onclick="go(7)">Continue ✨</button>
+ </div>
+</section>
+
+<section class="screen" id="s7">
+ <div class="panel dark">
+  <p class="kicker" style="color:#f1b5c8">A little music for you</p><h2>Press play 🎶</h2>
+  <div class="music-disc"><span></span></div>
+  <h2 style="font-size:25px">Birthday Melody</h2><p class="muted">A tiny original tune made for this moment</p>
+  <button class="btn gold" id="musicBtn" onclick="toggleMusic()">▶ Play melody</button>
+  <p class="muted">You can pause it anytime</p>
+  <button class="btn outline" onclick="go(8)">Next →</button>
+ </div>
+</section>
+
+<section class="screen" id="s8">
+ <div class="panel dark">
+  <p class="kicker" style="color:#f1b5c8">Catch My Heart</p><h2>Collect 20 hearts ❤️</h2>
+  <p id="score">0 / 20 hearts</p>
+  <p class="muted">Tap the hearts as they appear. You can do it!</p>
+  <button class="btn gold" id="startGame" onclick="startGame()">Start game ❤️</button>
+  <div class="game-board" id="gameBoard"></div>
+  <button class="btn outline" id="gameNext" style="display:none" onclick="go(9)">Unlock your letter 💌</button>
+ </div>
+</section>
+
+<section class="screen" id="s9">
+ <div class="panel">
+  <p class="kicker">A letter for you</p><h2>Dear Vaibhavi,</h2>
+  <div class="letter">
+   On your special day, I just want you to know how wonderful you are. I hope this new year brings you happiness that stays, dreams that come true, and little surprises that make you smile.<br><br>
+   May you always find reasons to laugh, courage to chase what you love, and people who remind you how special you are. Keep shining in your own beautiful way.<br><br>
+   Thank you for being you. Today, tomorrow and always, you deserve all the lovely things life has to offer.<br><br>
+   <span class="script" style="font-size:27px;color:#bd6580">With lots of love,</span><br>
+   <b>Your Secret Someone ❤️</b>
+  </div>
+  <button class="btn" onclick="go(10)">One last thing ✨</button>
+ </div>
+</section>
+
+<section class="screen" id="s10">
+ <div class="stars-bg"></div><div class="panel" style="background:#fff7f0eF">
+  <div class="birthday-art">🧸🎂💗</div><p class="kicker">Made just for you</p>
+  <h1>Happy Birthday,<br><span style="color:#c65c80">Vaibhavi!</span></h1>
+  <p>May this year bring you endless reasons to smile. Keep being your lovely self. ❤️</p>
+  <p class="script" style="font-size:28px;color:#bd6580">You are one of a kind ✨</p>
+  <button class="btn" onclick="restart()">Replay the surprise ↻</button>
+ </div>
+</section>
+
+<div id="memoryModal" onclick="if(event.target.id==='memoryModal')closeMemory()">
+ <div class="modal-card"><button class="close" onclick="closeMemory()">✕</button>
+  <div class="photo-placeholder" id="memoryPhoto"><span>📷 Add your photo</span></div>
+  <h2 id="memoryTitle" style="font-size:27px">A little memory</h2><p id="memoryText"></p>
+  <button class="btn" onclick="closeMemory()">Close ❤️</button>
+ </div>
+</div>
+</div>
+<script>
+const PASSWORD = "pappi";
+let current=0, cakeDone=false, starsFound=new Set(), score=0, gameActive=false, audioCtx=null, melodyTimer=null, noteIndex=0;
+const memories=[
+ ["A favourite moment","Some little moments become the biggest memories. ❤️","photo1.jpg"],
+ ["Your beautiful smile","Your smile can make an ordinary day feel special. 🌷","photo2.jpg"],
+ ["A day to remember","A memory worth keeping close forever. ✨","photo3.jpg"],
+ ["The little things","It's the little things that make life beautiful. 💗","photo4.jpg"],
+ ["Always cheering for you","Keep shining, today and every day. ⭐","photo5.jpg"],
+ ["A world of memories","Here's to many more beautiful moments together. 🧸","photo6.jpg"]
+];
+const starNotes=[
+ ["Best Day","The day everything was perfect and time stood still."],
+ ["Your Smile","A smile that makes even cloudy days brighter."],
+ ["Little Things","The smallest moments often mean the most."],
+ ["Good Times","May we always make room for laughter."],
+ ["Forever Wish","May your next chapter be your happiest yet."]
+];
+function go(n){document.getElementById("s"+current).classList.remove("active");current=n;document.getElementById("s"+current).classList.add("active");}
+function checkPass(){const v=document.getElementById("pass").value;if(v===PASSWORD){document.getElementById("passError").textContent="";go(2)}else{document.getElementById("passError").textContent="Not quite! Try again, birthday girl 💗";document.getElementById("pass").value=""}}
+document.getElementById("pass").addEventListener("keydown",e=>{if(e.key==="Enter")checkPass()});
+function cutCake(){if(cakeDone)return;cakeDone=true;document.getElementById("cake").classList.add("cut");document.getElementById("cake").textContent="🍰";document.getElementById("cakeConfetti").textContent="✨ 🎉 ✨ 🎊";document.getElementById("cakeText").textContent="Yay! Make a beautiful wish, Vaibhavi!";document.getElementById("cakeNext").style.display="inline-block";}
+function showMemory(i){const [title,txt,img]=memories[i];document.getElementById("memoryTitle").textContent=title;document.getElementById("memoryText").textContent=txt;const box=document.getElementById("memoryPhoto");box.innerHTML="";const image=document.createElement("img");image.src="photos/"+img;image.alt=title;image.onerror=()=>{box.innerHTML='<span>📷 Add '+img+' in the photos folder</span>'};box.appendChild(image);document.getElementById("memoryModal").classList.add("show")}
+function closeMemory(){document.getElementById("memoryModal").classList.remove("show")}
+function showStar(i){if(starsFound.has(i)){toast(starNotes[i][0]+": "+starNotes[i][1]);return}starsFound.add(i);document.getElementById("starCount").textContent=starsFound.size+" / 5 stars discovered";toast("⭐ "+starNotes[i][0]+": "+starNotes[i][1])}
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",2600)}
+function toggleMusic(){if(melodyTimer){clearInterval(melodyTimer);melodyTimer=null;document.getElementById("musicBtn").textContent="▶ Play melody";return}try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();const notes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,1046.5];noteIndex=0;playNote();melodyTimer=setInterval(playNote,420);document.getElementById("musicBtn").textContent="Ⅱ Pause melody"}catch(e){toast("Audio is not supported on this browser.")}}
+function playNote(){if(!audioCtx)return;const notes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,1046.5];const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type="sine";osc.frequency.value=notes[noteIndex++%notes.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.12,audioCtx.currentTime+.03);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.34);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.36)}
+function startGame(){if(gameActive)return;gameActive=true;score=0;document.getElementById("score").textContent="0 / 20 hearts";document.getElementById("startGame").style.display="none";const board=document.getElementById("gameBoard");board.innerHTML="";spawnHeart()}
+function spawnHeart(){if(!gameActive)return;const board=document.getElementById("gameBoard");const b=document.createElement("button");b.className="heart";b.textContent=["💗","❤️","💖","💕","💘"][Math.floor(Math.random()*5)];b.style.left=(4+Math.random()*82)+"%";b.style.top=(5+Math.random()*75)+"%";b.onclick=()=>{if(!gameActive)return;score++;document.getElementById("score").textContent=score+" / 20 hearts";b.remove();if(score>=20){gameActive=false;board.innerHTML="🎉 💗 🎊 ❤️ ✨";document.getElementById("score").textContent="20 / 20 — You did it!";document.getElementById("gameNext").style.display="inline-block";toast("You unlocked your secret letter! 💌")}else spawnHeart()};board.appendChild(b);setTimeout(()=>{if(b.isConnected&&gameActive){b.remove();spawnHeart()}},1700)}
+function restart(){cakeDone=false;starsFound.clear();score=0;gameActive=false;if(melodyTimer){clearInterval(melodyTimer);melodyTimer=null}document.getElementById("cake").textContent="🎂";document.getElementById("cake").classList.remove("cut");document.getElementById("cakeConfetti").textContent="";document.getElementById("cakeText").textContent="Make a wish before you cut your cake!";document.getElementById("cakeNext").style.display="none";document.getElementById("starCount").textContent="0 / 5 stars discovered";document.getElementById("startGame").style.display="inline-block";document.getElementById("gameNext").style.display="none";document.getElementById("gameBoard").innerHTML="";document.getElementById("musicBtn").textContent="▶ Play melody";document.getElementById("pass").value="";go(0)}
+</script>
+</body>
+  </html>
