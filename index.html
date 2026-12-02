@@ -201,7 +201,6 @@
 </head>
 <body>
 
-  <!-- Optional Local Marathi MP3 ('song.mp3' folder madhe aslyas te vajel, nahitar built-in birthday tune vajel) -->
   <audio id="bgMusic" loop preload="auto">
     <source src="song.mp3" type="audio/mpeg">
   </audio>
@@ -220,7 +219,7 @@
           <input type="text" id="singlePassInput" class="single-pass" placeholder="Type code..." oninput="ensureMusicPlaying()">
         </div>
         <p id="passError" style="color: #d9534f; font-size: 0.82rem; display: none;">Chukicha code! 'pappi' type kar 😉</p>
-        <button class="btn" onclick="goStep(2, '')">Unlock Surprise ✨</button>
+        <button class="btn" onclick="verifyPass()">Unlock Surprise ✨</button>
       </div>
     </div>
 
@@ -231,3 +230,7 @@
         <small style="text-transform: uppercase; letter-spacing: 1.5px; color: #9e2a47;">A little something</small>
         <h1>There's something for you</h1>
         <p>A tiny birthday surprise, made just for <strong>Vaibhavi</strong> 🧸✨</p>
+        <button class="btn" onclick="goStep(3, 'dark-theme')">Open your surprise 💖</button>
+      </div>
+    </div>
+
